@@ -1,0 +1,154 @@
+{
+  "filesystem": {
+    "default_layout": [
+      {
+        "name": "boot",
+        "type": "dir",
+        "children": [
+          {
+            "name": "env",
+            "type": "dir",
+            "children": [
+              {
+                "name": "path.txt",
+                "type": "file",
+                "content": {
+                  "type": "text",
+                  "data": "/system32/bin\n"
+                }
+              }
+            ]
+          },
+          {
+            "name": "foxinit.js",
+            "type": "file",
+            "content": {
+              "type": "fetch",
+              "data": "./opfs/boot/foxinit.js"
+            }
+          }
+        ]
+      },
+      {
+        "name": "desktop",
+        "type": "dir",
+        "children": [
+          {
+            "name": "documents",
+            "type": "dir",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "system32",
+        "type": "dir",
+        "children": [
+          {
+            "name": "foxos",
+            "type": "dir",
+            "children": []
+          },
+          {
+            "name": "foxinit-desktop",
+            "type": "dir",
+            "children": [
+              {
+                "name": "icons",
+                "type": "dir",
+                "children": [
+                  {
+                    "name": "default.png",
+                    "type": "file",
+                    "content": {
+                      "type": "resource",
+                      "data": "resource:desktop_icon_default"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "console",
+            "type": "dir",
+            "children": [
+              {
+                "name": "console.js",
+                "type": "file",
+                "content": {
+                  "type": "fetch",
+                  "data": "./opfs/system32/console/console.js"
+                }
+              },
+              {
+                "name": "console.ui.js",
+                "type": "file",
+                "content": {
+                  "type": "fetch",
+                  "data": "./opfs/system32/console/console.ui.js"
+                }
+              }
+            ]
+          },
+          {
+            "name": "foxshell",
+            "type": "dir",
+            "children": [
+              {
+                "name": "foxshell.js",
+                "type": "file",
+                "content": {
+                  "type": "fetch",
+                  "data": "./opfs/system32/foxshell/foxshell.js"
+                }
+              }
+            ]
+          },
+          {
+            "name": "bin",
+            "type": "dir",
+            "children": [
+              {
+                "name": "proc.js",
+                "type": "file",
+                "content": {
+                  "type": "fetch",
+                  "data": "./opfs/system32/bin/proc.js"
+                }
+              }
+            ]
+          },
+          {
+            "name": "helloworld",
+            "type": "dir",
+            "children": [
+              {
+                "name": "helloworld.js",
+                "type": "file",
+                "content": {
+                  "type": "fetch",
+                  "data": "./opfs/system32/helloworld/helloworld.js"
+                }
+              },
+              {
+                "name": "helloworldui.js",
+                "type": "file",
+                "content": {
+                  "type": "fetch",
+                  "data": "./opfs/system32/helloworld/helloworldui.js"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "resources": [
+    {
+      "key": "desktop_icon_default",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABfElEQVRYR8WX2xGEIAxFpTLpTO0MK3O9LGFjBAUJK1+OE7jHmBdmKFjzPG8FZrcm+zlGGp1eSAOIW2tvD78yGMdxWJZl2M+C2UHzEgDi0zQ1iWMzxLGqAEh8XddmAOdcGwAdUEsC7+EDmgGexADcrQvwDaDiBWt9AASkycStAOwGMO8RLTPDAOovAEil4FpjkFoyRX8gfTzAAJDbV57oBkCupijnUcl/RT+AoEgCrwHIoIsgIRhVPfB6JUQ3e7pUSvFTcdrHe0HoiOiMvqJl27HWEEIQECZx9JbQX3J11W9TmYI4AJ4hDI/QbHDygPaX899H4niXBNCagHIxQ5PRLYDGFJSC4Ol86YFSgNL6QANNNYAdrf8Qt7qkV0snJRKuB3ABwKYBcv8aQim4aoDWAiT3FwHwvN22LV4oWp/RqlkVjEUw1gFKQbrBtArKc1jqHSqwB5DinFTjWVTD49Wsd/Ghbpi6lnlXAKA0nZ4EJa/7qf3kDtXGkxDKdt0PZVzrMEyEl+sAAAAASUVORK5CYII="
+    }
+  ]
+}

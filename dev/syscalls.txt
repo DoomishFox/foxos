@@ -1,0 +1,27 @@
+## syscalls ##
+
+syscalls are how processes interact with the foxos core. this sounds obvious, but i need to not forget that. becuase processes are so isolated there needs to be a good syscall interface provided.
+
+syscalls
+========
+- [load]
+  load a file from the foxos filesystem as a $Resource.
+- [free]
+  free a foxos $Resource.
+- [init]
+  create and run the init process. in my case the init process is $FoxosDesktop. this runs on the main thread. sysout is sent to debug console.
+- [file]
+  group of syscalls for dealing with the foxos filesystem
+  - [info]
+    get info as a $FileStat about a specific file or directory.
+  - [open]
+    provide readable and writable streams for a specific file. file can be created if it does not exist, though this is not the default.
+  - [kill]
+    delete a file.
+- [proc]
+  - [info] ( process_id: number )
+    get info about a specific running process.
+  - [open] 
+    create a new process.
+  - [kill]
+    

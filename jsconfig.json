@@ -1,0 +1,31 @@
+// jsconfig.json
+{
+    "compilerOptions": {
+        "target": "es6",
+        "module": "preserve",
+        "resolveJsonModule": true,
+        "allowJs": true,
+        "checkJs": true,
+        "strict": false,
+        "paths": {
+            "http://localhost:8080/*": [
+                "./*"
+            ],
+            "foxinit/*": [
+                "./opfs/boot/*"
+            ],
+            "foxos/*": [
+                "./opfs/system32/foxos/*"
+            ],
+            "foxdesktop/*" : [
+                "./opfs/system32/foxinit-desktop/*"
+            ]
+        },
+        "lib": [
+            "DOM",
+            "DOM.Iterable",
+            "DOM.AsyncIterable",
+            "ESNext"
+        ]
+    }
+}

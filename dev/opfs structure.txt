@@ -1,0 +1,35 @@
+## opfs ##
+
+foxos filesystem uses Origin Private File System to build a virtual directory tree.
+
+[root]
+| opfs root is accessed as just /
+- /boot
+  | applications and configs directly accessed by foxboot to load the foxos environment.
+  - /env
+    | foxinit keeps its config files here. things like paths.txt (PATH env var storage).
+    * /path.txt
+    * /shells.txt
+  * /foxinit.js
+- /desktop
+  | general purpose user folder
+  - /documents
+  - /pictures
+- /system32
+  | general installed applications, configs, and resources
+  - /foxos
+    | headers and type files for development reference
+  - /foxinit-desktop
+    | optional resources used by foxinit
+    - /icons
+      * /default.png
+  - /console
+    | default console applicaton
+    * /console.js
+    * /console_ui.js
+  - /bin
+    | command line applications for shells. included in default PATH env var.
+    * /proc.js
+  - /foxshell
+    | default shell application
+    * /foxshell.js
