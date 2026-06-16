@@ -1,4 +1,4 @@
-/** @import { EventBehavior, AttributeBehavior, ComponentDefinition } from 'http://localhost:8080/headers/types/components' */
+/** @import { EventBehavior, AttributeBehavior, ComponentDefinition } from 'foxos/types/components' */
 
 /**
  * @template {CustomElement} T 

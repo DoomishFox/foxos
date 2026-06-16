@@ -17,6 +17,7 @@ export class FoxUI extends HTMLElement {
 
    window
    message_port
+   registry
 
    /**
     * 
@@ -32,6 +33,9 @@ export class FoxUI extends HTMLElement {
          // to use the onwindowtask prop in the window
          if (event.data.type === 'uitask') this.onuitask(event.data)
       }
+
+      //not supported in firefox yet
+      //this.registry = new CustomElementRegistry()
 
       // register custom components
       /** @type {Array<ComponentDefinition>} */
@@ -61,5 +65,21 @@ export class FoxUI extends HTMLElement {
       })
    }
 
-   onuitask = (event) => { }
+   onuitask = (task) => { }
+}
+
+export class FoxComponent extends HTMLElement {
+   static innerHtml = (values) => ''
+   static css = ''
+
+   constructor(htmlTemplateValues) {
+      super()
+      this.attachShadow({ mode: 'open' })
+      //@ts-ignore
+      this.shadowRoot.innerHTML = this.constructor.innerHtml(htmlTemplateValues) ?? ''
+      let stylesheet = new CSSStyleSheet()
+      //@ts-ignore
+      stylesheet.replaceSync(this.constructor.css ?? '')
+      this.shadowRoot.adoptedStyleSheets = [stylesheet]
+   }
 }

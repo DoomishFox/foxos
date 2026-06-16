@@ -11,6 +11,8 @@ export default class Console extends Process {
    /** @type {ProcessDescriptor} */
    shell
 
+   prompt = ''
+
    async main(argstr = '') {
       const console_ui = await this.os.syscall('load', { path: new Path('/system32/console/console.ui.js') })
       const window = await FoxosWindowBuilder.create(this, {
@@ -20,8 +22,8 @@ export default class Console extends Process {
       window.onclose = this.onclose
       window.onuievent = this.onuievent
       this.window = window
-
-
+      this.window.uitask('setprompt', { buffer: this.prompt })
+      this.print('new console session started')
 
       return this.ok()
    }
@@ -33,10 +35,9 @@ export default class Console extends Process {
    }
 
    onuievent = (event) => {
-      console.log(event)
       const handler = {
-         input: ({ str }) => {
-
+         input: ({ buffer }) => {
+            this.print(`${this.prompt}${buffer}`)
          }
       }
       if (event.uievent in handler)
